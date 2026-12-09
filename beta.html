@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sinex Games kapalı test başvuru formu">
+  <title>Beta Tester Ol | Sinex Games</title>
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-ust">
+    <div class="kapsayici ust-icerik">
+      <a href="index.html" class="logo"><img src="images/logo.png" alt="Sinex Games logosu" width="42" height="42"><span>SINEX <b>GAMES</b></span></a>
+      <button id="menuButonu" class="menu-buton" aria-label="Menüyü aç" aria-expanded="false" aria-controls="anaMenu">☰</button>
+      <nav aria-label="Ana menü">
+        <ul id="anaMenu" class="menu">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="oyunlar.html">Oyunlar</a></li>
+        <li><a href="beta.html" class="aktif" aria-current="page">Beta Tester Ol</a></li>
+        <li><a href="gizlilik.html">Gizlilik</a></li>
+        </ul>
+      </nav>
+      <button id="temaButonu" class="tema-buton" aria-label="Aydınlık temaya geç">☀</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="kapsayici sayfa-basi">
+      <h1>Beta Tester Ol</h1>
+      <p>Oyunlarımız Google Play kapalı test aşamasında. Formu doldur, seni test listesine ekleyelim ve oyunları herkesten önce oyna.</p>
+    </section>
+
+    <div class="kapsayici beta-duzen">
+      <!-- Başvuru formu (novalidate: doğrulamayı kendi JavaScript kodumuz yapıyor) -->
+      <section class="form-kutusu">
+        <h2>Başvuru Formu</h2>
+        <form id="betaFormu" novalidate>
+          <div class="form-alani">
+            <label for="adSoyad">Ad Soyad *</label>
+            <input type="text" id="adSoyad" name="adSoyad" autocomplete="name">
+            <small class="hata" id="adSoyadHata"></small>
+          </div>
+
+          <div class="form-alani">
+            <label for="eposta">Gmail adresi * <span class="ipucu">(Google Play testi için Gmail gerekir)</span></label>
+            <input type="email" id="eposta" name="eposta" placeholder="ornek@gmail.com" autocomplete="email">
+            <small class="hata" id="epostaHata"></small>
+          </div>
+
+          <div class="form-alani">
+            <label for="oyunSecimi">Test etmek istediğin oyun *</label>
+            <select id="oyunSecimi" name="oyunSecimi">
+              <option value="">Seçiniz...</option>
+            </select>
+            <small class="hata" id="oyunSecimiHata"></small>
+          </div>
+
+          <div class="form-satiri">
+            <div class="form-alani">
+              <label for="cihaz">Telefon modeli *</label>
+              <input type="text" id="cihaz" name="cihaz" placeholder="Örn: Samsung A54">
+              <small class="hata" id="cihazHata"></small>
+            </div>
+            <div class="form-alani">
+              <label for="android">Android sürümü *</label>
+              <select id="android" name="android">
+                <option value="">Seçiniz...</option>
+                <option>Android 10 veya altı</option>
+                <option>Android 11</option>
+                <option>Android 12</option>
+                <option>Android 13</option>
+                <option>Android 14</option>
+                <option>Android 15 veya üstü</option>
+              </select>
+              <small class="hata" id="androidHata"></small>
+            </div>
+          </div>
+
+          <div class="form-alani">
+            <label for="mesaj">Eklemek istediklerin <span class="ipucu">(isteğe bağlı, en fazla 200 karakter)</span></label>
+            <textarea id="mesaj" name="mesaj" rows="3" maxlength="200"></textarea>
+            <small class="karakter-sayaci"><span id="karakterSayisi">0</span>/200</small>
+          </div>
+
+          <div class="form-alani">
+            <label class="onay-etiketi"><input type="checkbox" id="onay"> Gizlilik politikasını okudum ve test için e-postamın kullanılmasını kabul ediyorum. *</label>
+            <small class="hata" id="onayHata"></small>
+          </div>
+
+          <button type="submit" class="buton tam-genislik">Başvuruyu Gönder</button>
+          <p id="formSonuc" class="form-sonuc" role="status" hidden></p>
+        </form>
+      </section>
+
+      <!-- Kaydedilen başvurular localStorage'dan okunup burada listelenir -->
+      <aside class="basvurular">
+        <h2>Başvurularım</h2>
+        <p class="ipucu">Bu tarayıcıdan gönderdiğin başvurular burada saklanır.</p>
+        <ul id="basvuruListesi" class="basvuru-listesi"></ul>
+        <button id="basvurulariTemizle" class="buton buton-ikincil buton-kucuk" hidden>Listeyi temizle</button>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-alt">
+    <div class="kapsayici alt-icerik">
+      <section class="alt-marka">
+        <img src="images/logo.png" alt="" width="56" height="56">
+        <div>
+          <h2>Sinex Games</h2>
+          <p>Bağımsız mobil oyun geliştiricisi. Oyunlarımız Google Play için geliştirilmektedir.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Sayfalar</h2>
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="oyunlar.html">Oyunlar</a></li>
+          <li><a href="beta.html">Beta Tester Ol</a></li>
+          <li><a href="gizlilik.html">Gizlilik Politikası</a></li>
+        </ul>
+      </section>
+    </div>
+    <p class="telif kapsayici">© <span id="yil">2026</span> Sinex Games — Web Programlama dersi projesi</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/beta.js"></script>
+</body>
+</html>

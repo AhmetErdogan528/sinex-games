@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sinex Games oyun detayı">
+  <title>Oyun Detayı | Sinex Games</title>
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-ust">
+    <div class="kapsayici ust-icerik">
+      <a href="index.html" class="logo"><img src="images/logo.png" alt="Sinex Games logosu" width="42" height="42"><span>SINEX <b>GAMES</b></span></a>
+      <button id="menuButonu" class="menu-buton" aria-label="Menüyü aç" aria-expanded="false" aria-controls="anaMenu">☰</button>
+      <nav aria-label="Ana menü">
+        <ul id="anaMenu" class="menu">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="oyunlar.html" class="aktif" aria-current="page">Oyunlar</a></li>
+        <li><a href="beta.html">Beta Tester Ol</a></li>
+        <li><a href="gizlilik.html">Gizlilik</a></li>
+        </ul>
+      </nav>
+      <button id="temaButonu" class="tema-buton" aria-label="Aydınlık temaya geç">☀</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- İçerik adresteki ?id= değerine göre js/oyun.js ile doldurulur -->
+    <section class="detay-hero" id="detayHero">
+      <div class="detay-hero-arka" id="detayArka" aria-hidden="true"></div>
+      <div class="kapsayici">
+        <a href="oyunlar.html" class="geri-link">← Tüm oyunlar</a>
+        <article id="oyunDetay" class="oyun-detay">
+          <p>Oyun yükleniyor...</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="kapsayici bolum" id="galeriBolumu">
+      <div class="bolum-baslik">
+        <div>
+          <p class="kucuk-baslik">Galeri</p>
+          <h2>Ekran görüntüleri</h2>
+        </div>
+        <div class="galeri-oklar">
+          <button class="ok-buton" id="galeriGeri" aria-label="Önceki görüntüler">‹</button>
+          <button class="ok-buton" id="galeriIleri" aria-label="Sonraki görüntüler">›</button>
+        </div>
+      </div>
+      <div class="galeri" id="galeri"></div>
+    </section>
+
+    <section class="kapsayici bolum detay-bilgi" id="detayBilgi"></section>
+
+    <section class="kapsayici bolum">
+      <h2>Diğer oyunlar</h2>
+      <div id="digerOyunlar" class="kart-izgara"></div>
+    </section>
+
+    <!-- Büyük görüntüleyici (lightbox) -->
+    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Ekran görüntüsü">
+      <button class="lightbox-kapat" id="lightboxKapat" aria-label="Kapat">✕</button>
+      <button class="ok-buton lightbox-ok sol" id="lightboxGeri" aria-label="Önceki">‹</button>
+      <img id="lightboxResim" src="" alt="">
+      <button class="ok-buton lightbox-ok sag" id="lightboxIleri" aria-label="Sonraki">›</button>
+      <p class="lightbox-sayac" id="lightboxSayac"></p>
+    </div>
+  </main>
+
+  <footer class="site-alt">
+    <div class="kapsayici alt-icerik">
+      <section class="alt-marka">
+        <img src="images/logo.png" alt="" width="56" height="56">
+        <div>
+          <h2>Sinex Games</h2>
+          <p>Bağımsız mobil oyun geliştiricisi. Oyunlarımız Google Play için geliştirilmektedir.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Sayfalar</h2>
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="oyunlar.html">Oyunlar</a></li>
+          <li><a href="beta.html">Beta Tester Ol</a></li>
+          <li><a href="gizlilik.html">Gizlilik Politikası</a></li>
+        </ul>
+      </section>
+    </div>
+    <p class="telif kapsayici">© <span id="yil">2026</span> Sinex Games — Web Programlama dersi projesi</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/oyun.js"></script>
+</body>
+</html>
